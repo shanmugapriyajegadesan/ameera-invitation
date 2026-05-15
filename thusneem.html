@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Wedding Invitation | Ameera & Mydeen</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins',sans-serif;
+            overflow-x:hidden;
+            background:#111;
+        }
+
+        section{
+            min-height:100vh;
+            width:100%;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:25px 18px;
+            position:relative;
+        }
+
+        /* BACKGROUNDS */
+
+        .hero{
+            background:
+            linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+            url("https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .names{
+            background:
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .scratch{
+            background:
+            linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)),
+            url("https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .venue{
+            background:
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .timeline{
+            background:
+            linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+            url("https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        .final{
+            background:
+            linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+            url("https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop");
+            background-size:cover;
+            background-position:center;
+        }
+
+        /* CARD */
+
+        .card{
+            width:100%;
+            max-width:420px;
+            padding:40px 30px;
+            border-radius:40px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(16px);
+            border:1px solid rgba(255,255,255,0.15);
+            box-shadow:0 15px 35px rgba(0,0,0,0.3);
+            text-align:center;
+            color:white;
+            animation:fadeIn 1.2s ease;
+        }
+
+        /* HERO */
+
+        .line{
+            width:2px;
+            height:220px;
+            margin:auto;
+            background:linear-gradient(to bottom,transparent,#d4af37,transparent);
+            position:relative;
+        }
+
+        .heart{
+            width:95px;
+            height:95px;
+            border-radius:50%;
+            position:absolute;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(12px);
+            border:2px solid #d4af37;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-size:34px;
+            color:#d4af37;
+            cursor:pointer;
+            animation:pulse 2s infinite;
+            box-shadow:0 0 30px rgba(212,175,55,0.4);
+        }
+
+        /* NAMES */
+
+        .names h1{
+            font-family:'Great Vibes',cursive;
+            font-size:65px;
+            line-height:1.2;
+            margin:20px 0;
+            color:#f7dc6f;
+        }
+
+        .names h4{
+            letter-spacing:4px;
+            font-size:13px;
+            font-weight:300;
+            text-transform:uppercase;
+        }
+
+        /* SCRATCH */
+
+        .scratch-box{
+            width:100%;
+            height:160px;
+            border-radius:25px;
+            overflow:hidden;
+            position:relative;
+            margin-top:25px;
+            cursor:pointer;
+            border:1px solid rgba(212,175,55,0.4);
+        }
+
+        .gold-layer{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:linear-gradient(45deg,#b8860b,#d4af37,#f7dc6f,#b8860b);
+            background-size:300% 300%;
+            animation:shine 4s linear infinite;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            z-index:2;
+            transition:0.8s;
+        }
+
+        .reveal-layer{
+            position:absolute;
+            width:100%;
+            height:100%;
+            background:white;
+            color:#333;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            flex-direction:column;
+            opacity:0;
+            transition:0.8s;
+        }
+
+        .scratch-box.active .gold-layer{
+            opacity:0;
+            visibility:hidden;
+        }
+
+        .scratch-box.active .reveal-layer{
+            opacity:1;
+        }
+
+        /* VENUE */
+
+        .venue-icon{
+            font-size:45px;
+            color:#d4af37;
+            margin-bottom:20px;
+        }
+
+        .btn-location{
+            display:inline-block;
+            margin-top:25px;
+            padding:12px 30px;
+            border-radius:50px;
+            text-decoration:none;
+            color:white;
+            background:linear-gradient(45deg,#b8860b,#d4af37);
+            transition:0.3s;
+            font-weight:500;
+            box-shadow:0 4px 15px rgba(212,175,55,0.3);
+        }
+
+        .btn-location:hover{
+            transform:translateY(-3px);
+            box-shadow:0 6px 20px rgba(212,175,55,0.5);
+        }
+
+        /* COUNTDOWN */
+
+        .count{
+            display:flex;
+            justify-content:space-between;
+            gap:10px;
+            margin:30px 0;
+        }
+
+        .time-box{
+            flex:1;
+            padding:15px 5px;
+            background:rgba(255,255,255,0.1);
+            border-radius:15px;
+            border:1px solid rgba(212,175,55,0.3);
+        }
+
+        .time-box h3{
+            font-size:24px;
+            color:#f7dc6f;
+        }
+
+        .time-box span{
+            font-size:10px;
+            opacity:0.8;
+        }
+
+        /* PROGRAM */
+
+        .program{
+            text-align:left;
+            margin-top:30px;
+        }
+
+        .program-item{
+            display:flex;
+            gap:20px;
+            margin-bottom:25px;
+            align-items:center;
+        }
+
+        .program-item i{
+            font-size:24px;
+            color:#d4af37;
+            width:30px;
+        }
+
+        .program-item h4{
+            font-size:16px;
+        }
+
+        .program-item p{
+            font-size:14px;
+            opacity:0.8;
+        }
+
+        /* FINAL */
+
+        .final-lines p{
+            margin:18px 0;
+            line-height:1.8;
+            letter-spacing:0.5px;
+            font-size:16px;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        @keyframes pulse{
+            0%{
+                transform:translate(-50%,-50%) scale(1);
+                box-shadow:0 0 0 0 rgba(212,175,55,0.4);
+            }
+
+            70%{
+                transform:translate(-50%,-50%) scale(1.1);
+                box-shadow:0 0 0 20px rgba(212,175,55,0);
+            }
+
+            100%{
+                transform:translate(-50%,-50%) scale(1);
+            }
+        }
+
+        @keyframes shine{
+            0%{
+                background-position:0% 50%;
+            }
+
+            50%{
+                background-position:100% 50%;
+            }
+
+            100%{
+                background-position:0% 50%;
+            }
+        }
+
+        .hidden{
+            display:none;
+        }
+
+        @media(max-width:480px){
+
+            .names h1{
+                font-size:50px;
+            }
+
+            .card{
+                padding:30px 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- BGM -->
+    <audio id="bgMusic" loop>
+        <source src="anbil_avan.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="card">
+
+            <div class="line">
+
+                <div class="heart" onclick="openInvite()">
+                    <i class="fa-solid fa-envelope-open-heart"></i>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ALL SECTIONS -->
+    <div id="allSections" class="hidden">
+
+        <!-- NAMES -->
+        <section class="names">
+
+            <div class="card">
+
+                <h4>Save The Date</h4>
+
+                <h1>
+                    Mydeen
+                    <br>&<br>
+                    Ameera
+                </h1>
+
+                <p>
+                    Together with their families,
+                    they invite you to share in their joy
+                    as they exchange vows.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SCRATCH -->
+        <section class="scratch">
+
+            <div class="card">
+
+                <h2 style="font-family:'Great Vibes'; font-size:45px; color:#f7dc6f;">
+                    Special Moment
+                </h2>
+
+                <p style="margin:15px 0;">
+                    Something beautiful is about to begin...
+                </p>
+
+                <div class="scratch-box" onclick="this.classList.add('active')">
+
+                    <div class="gold-layer">
+                        <i class="fa-solid fa-sparkles" style="font-size:30px; margin-bottom:10px;"></i>
+                        <p>Reveal Date</p>
+                    </div>
+
+                    <div class="reveal-layer">
+                         <h3 style="
+        color:#b8860b;
+        font-size:28px;
+        margin-bottom:10px;
+        font-family:'Great Vibes',cursive;
+    ">
+        You're Invited
+    </h3>
+                        <h2 style="color:#b8860b; font-weight:600;">
+                            24 May 2026
+                        </h2>
+
+                        <p style="color:#666;">
+                            Sunday • 11:30 Am
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- VENUE -->
+        <section class="venue">
+
+            <div class="card">
+
+                <div class="venue-icon">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+
+                <h2 style="font-family:'Great Vibes'; font-size:45px; margin-bottom:10px;">
+                    The Venue
+                </h2>
+
+                <h3 style="font-size:20px; margin-bottom:15px;">
+                     Sivakasi Muslim Chamber of Commerce Marriage Hall
+                </h3>
+
+                <p>
+                    Srivilliputhur Road,
+                    <br>
+                    Sivakasi
+                </p>
+
+                <a href="https://maps.google.com" target="_blank" class="btn-location">
+                    <i class="fa-solid fa-location-arrow"></i>
+                    Get Directions
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section class="timeline">
+
+            <div class="card">
+
+                <h2 style="font-family:'Great Vibes'; font-size:40px;">
+                    Days to Go...
+                </h2>
+
+                <div class="count">
+
+                    <div class="time-box">
+                        <h3 id="days">0</h3>
+                        <span>DAYS</span>
+                    </div>
+
+                    <div class="time-box">
+                        <h3 id="hours">0</h3>
+                        <span>HRS</span>
+                    </div>
+
+                    <div class="time-box">
+                        <h3 id="mins">0</h3>
+                        <span>MIN</span>
+                    </div>
+
+                    <div class="time-box">
+                        <h3 id="secs">0</h3>
+                        <span>SEC</span>
+                    </div>
+
+                </div>
+
+                <hr style="opacity:0.2; margin:30px 0;">
+
+                <div class="program">
+
+                    <div class="program-item">
+
+                        <i class="fa-solid fa-mosque"></i>
+
+                        <div>
+                            <h4>10:30 AM - 11:30 AM</h4>
+                            <p>Nikkah Ceremony</p>
+                        </div>
+
+                    </div>
+
+                    <div class="program-item">
+
+                        <i class="fa-solid fa-utensils"></i>
+
+                        <div>
+                            <h4>12:00 PM Onwards</h4>
+                            <p>Wedding Feast (Lunch)</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FINAL -->
+        <section class="final">
+
+            <div class="card">
+
+                <h2 style="font-family:'Great Vibes'; font-size:50px; color:#f7dc6f; margin-bottom:20px;">
+                    With Love
+                </h2>
+
+                <div class="final-lines">
+
+                    <p>
+                        Two hearts, one beautiful journey.
+                    </p>
+
+                    <p>
+                        Your presence will make our day unforgettable.
+                    </p>
+
+                    <p>
+                        Join us as we begin forever together.
+                    </p>
+
+                    <p style="color:#f7dc6f; font-size:18px; font-weight:500;">
+                        Mydeen ❤️ Ameera
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        function openInvite(){
+
+            const sections = document.getElementById("allSections");
+
+            sections.classList.remove("hidden");
+
+            sections.scrollIntoView({
+                behavior:"smooth"
+            });
+
+            document.getElementById("bgMusic").play();
+
+        }
+
+        // COUNTDOWN
+
+        const weddingDate = new Date("May 24, 2026 23:30:00").getTime();
+
+        setInterval(function(){
+
+            const now = new Date().getTime();
+
+            const diff = weddingDate - now;
+
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = d;
+            document.getElementById("hours").innerHTML = h;
+            document.getElementById("mins").innerHTML = m;
+            document.getElementById("secs").innerHTML = s;
+
+        },1000);
+
+    </script>
+
+</body>
+</html>
